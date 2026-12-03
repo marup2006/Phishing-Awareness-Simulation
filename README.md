@@ -69,7 +69,6 @@ The dashboard counts unique participants per event type. Repeated opens are reco
 - Event tracking is limited to the generated token and event type; it intentionally avoids collecting IP addresses or device fingerprints.
 - For formal research, obtain instructor approval, informed consent, and report aggregate results without identifying participants.
 
-## Project team
+## Written By
 - Shaikh Md Marup Yunush Ali
-- Swayam Uddepta Bhuyan
-- Vyom Singh Rawat
+
