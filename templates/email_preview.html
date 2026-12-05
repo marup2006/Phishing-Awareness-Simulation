@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}<section class="mail"><div class="eyebrow">EMAIL PREVIEW — NOT SENT BY THIS APP</div><h1>Action Required: Review Your Account Notification</h1><div class="mailmeta"><b>From:</b> Northstar Account Support &lt;notifications@northstar.example&gt;<br><b>To:</b> {{ participant.name }} (enter the consenting participant's real address in Gmail)<br><b>Subject:</b> Action Required: Review Your Account Notification</div><hr><p>Hello,</p><p>We noticed an account activity notification associated with your Northstar Workspace account.</p><p>Please review the notification using the link below:</p><p><a class="btn" href="{{ url_for('simulation',token=token,_external=True) }}">Review account notification</a></p><p>If you have already reviewed this notification, you can ignore this message.</p><p>Regards,<br>Northstar Workspace<br>Account Support Team</p><div class="notice">Educational simulation: use only with informed, consenting participants. This fictional message is not from a real company.</div><button class="btn secondary" onclick="navigator.clipboard.writeText(document.getElementById('plain').innerText)">Copy email text</button><pre id="plain" class="copytext">Hello,
+
+We noticed an account activity notification associated with your Northstar Workspace account.
+
+Please review the notification using this link:
+{{ url_for('simulation',token=token,_external=True) }}
+
+If you have already reviewed this notification, you can ignore this message.
+
+Regards,
+Northstar Workspace
+Account Support Team</pre></section>{% endblock %}

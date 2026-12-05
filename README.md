@@ -1,74 +1,49 @@
 # Phishing Awareness Simulation Using Social Engineering Techniques
 
-A safe, consent-based classroom simulation for measuring phishing-awareness behaviours. Built with Python, Flask, SQLite, HTML and CSS.
+A local Flask classroom demonstration using a fictional service called **Northstar**.
 
-## Safety design
-- Does **not** collect, store, or request real passwords, OTPs, personal data, or payment details.
-- Simulation pages immediately disclose the exercise and teach warning signs.
-- Use only with a test group that has been informed and has agreed to participate.
-- Do not impersonate real services or send unsolicited messages.
-- The app does not send email. It creates unique test links that the project team can share with consent.
+## Included flow
 
-## Features
-- Admin login and dashboard
-- Campaign creation with participant labels
-- Unique simulation link for each participant
-- Open, click, report and training-view event tracking
-- Campaign-level statistics and CSV export
-- SQLite database created automatically
+1. Admin creates unique participant links.
+2. Admin opens an email preview and manually sends the sample message through Gmail, only to participants who have been informed and agreed to participate.
+3. Participant opens the simulation notice.
+4. **Review Notice** opens a fictional Northstar sign-in demonstration page.
+5. **Report Suspicious Message** records a report and opens the awareness feedback page directly.
+6. Submitting the demo sign-in form records only an `attempted_entry` event and then opens the awareness feedback page.
+7. Admin can inspect the event log and export CSV results.
 
-## Setup (Windows)
-1. Install Python 3.10 or newer.
-2. Extract the project ZIP and open Command Prompt in the project folder.
-3. Create and activate a virtual environment:
-   ```bat
-   python -m venv venv
-   venv\Scripts\activate
+## Privacy and safety
+
+- Northstar is fictional; this project does not imitate Google, Instagram, a bank, or another real service.
+- The app does not send emails. The email preview is a template for a consent-based classroom exercise.
+- The sign-in form values are not read, transmitted, or stored by the server. Only the fact that the form was submitted is recorded.
+- Use only in an instructor-approved, controlled exercise with informed participants. Do not publish participant links or expose the app to the public internet.
+- Links generated on `127.0.0.1` work only on the same computer. For a classroom on a private lab network, follow instructor/network administrator guidance and use a private network address; do not expose it publicly.
+
+## Install and run (Windows)
+
+1. Extract this ZIP.
+2. Open Command Prompt in the extracted `Phishing_Awareness_Simulation_Fresh` folder.
+3. Install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
    ```
-4. Install dependencies:
-   ```bat
-   pip install -r requirements.txt
-   ```
-5. Start the app:
-   ```bat
+
+4. Start the application:
+
+   ```bash
    python app.py
    ```
-6. Open `http://127.0.0.1:5000`.
 
-## Demo admin credentials
-- Username: `admin`
-- Password: `ChangeMe123!`
+5. Open `http://127.0.0.1:5000` in your browser.
+6. Admin login: `admin` / `ChangeMe123!`
 
-Change these before any demonstration by setting environment variables:
-```bat
-set ADMIN_USERNAME=youradmin
-set ADMIN_PASSWORD=use-a-strong-password
-set SECRET_KEY=use-a-long-random-secret
-python app.py
-```
+## Important
 
-## Suggested demonstration
-1. Sign in to the admin dashboard.
-2. Create a campaign and enter participant labels (one per line).
-3. Open the campaign detail page and copy a unique simulation link.
-4. Use the link only with a consenting test participant. For a quick demo, open it in another browser/incognito session.
-5. Click “Review the notice” to record a click, or “Report this message” to record a report.
-6. View results in the dashboard and export the campaign CSV.
+This is a student demonstration, not a production authentication system. Change the demo admin password and secret key before any use beyond a local classroom demo. The database file `simulation.db` is created automatically when the app starts.
 
-## Metrics
-- Open rate = unique participants who opened / total participants × 100
-- Click rate = unique participants who clicked / total participants × 100
-- Report rate = unique participants who reported / total participants × 100
-- Training completion = unique participants who viewed training / total participants × 100
 
-The dashboard counts unique participants per event type. Repeated opens are recorded in the event log but count once in the campaign summary.
 
-## Limitations
-- Localhost links work only on the same computer. A shared network or hosted deployment is required for remote participants.
-- This is an educational prototype, not a production email-security product.
-- Event tracking is limited to the generated token and event type; it intentionally avoids collecting IP addresses or device fingerprints.
-- For formal research, obtain instructor approval, informed consent, and report aggregate results without identifying participants.
-
-## Written By
-- Shaikh Md Marup Yunush Ali
-
+## Developer
+**Shaikh Md Marup Yunush Ali**
